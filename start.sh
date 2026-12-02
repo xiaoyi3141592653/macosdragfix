@@ -19,7 +19,7 @@ if [[ -f "$AGENT_PATH" ]]; then
   launchctl enable "$DOMAIN/it.m6i.macosdragfix"
   launchctl bootstrap "$DOMAIN" "$AGENT_PATH"
 else
-  nohup "$PROJECT_DIR/macosdragfix" --xoffset 10 --yoffset 8 \
+  nohup "$PROJECT_DIR/macosdragfix" --xoffset 10 --yoffset 0 --band 15 \
     >>/tmp/macosdragfix.log 2>&1 </dev/null &
 fi
 echo "Start requested. Log: /tmp/macosdragfix.log"

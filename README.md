@@ -87,8 +87,8 @@ that moves the window grows and shrinks with the number of tabs.
 | option        | short | default | meaning                                     |
 |---------------|-------|---------|---------------------------------------------|
 | `--xoffset N` | `-x`  | 10      | px to keep clear on the left and right      |
-| `--yoffset N` | `-y`  | 8       | px to keep clear from the top edge          |
-| `--band N`    | `-b`  | 34      | height of the title band from the top edge  |
+| `--yoffset N` | `-y`  | 0       | px to keep clear from the top edge          |
+| `--band N`    | `-b`  | 15      | height of the title band from the top edge  |
 | `--mod M`     | `-m`  | none    | require a modifier, for example `ctrl+cmd`  |
 
 Environment fallback: `MACOSDRAGFIX_XOFFSET`, `MACOSDRAGFIX_YOFFSET`,
@@ -99,7 +99,7 @@ Environment fallback: `MACOSDRAGFIX_XOFFSET`, `MACOSDRAGFIX_YOFFSET`,
 Relative to the window's top-left corner:
 
 - horizontal: from `xoffset` to `width - xoffset` (corners and side edges stay free for resize)
-- vertical: from `yoffset` to `band` (the top strip stays free for resize)
+- vertical: from `yoffset` to `band` (0 to 15 by default; no top strip is reserved)
 
 ### Per-app exclusions
 

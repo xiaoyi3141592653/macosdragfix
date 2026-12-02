@@ -2,15 +2,15 @@ import AppKit
 // macosdragfix — move a window by dragging its title band, with no modifiers.
 // Workaround for the title-bar drag bug on macOS 27 beta (moves via AX).
 // Active zone (relative to the window): x in [xoffset, width-xoffset], y in [yoffset, band].
-// Leaves the top edge (yoffset) and the corners/sides (xoffset) free for resize.
+// Leaves the corners/sides (xoffset) free for resize; yoffset can reserve a top strip.
 // A plain click goes to the app. Over buttons, tabs, and fields it stays out,
 // including when the hit is a label inside that control.
 // ~/.macosdragfix.yml lists extra exclusion areas per app (created if missing).
 //
 // Usage: macosdragfix [--xoffset N] [--yoffset N] [--band N] [--mod ctrl+cmd]
 //   -x/--xoffset  px to keep clear on the left and right   (default 10)
-//   -y/--yoffset  px to keep clear from the top edge       (default 8)
-//   -b/--band     title-band height from the top edge      (default 34)
+//   -y/--yoffset  px to keep clear from the top edge       (default 0)
+//   -b/--band     title-band height from the top edge      (default 15)
 //   -m/--mod      required modifier, e.g. ctrl+cmd         (default none)
 // Env fallback: MACOSDRAGFIX_XOFFSET, MACOSDRAGFIX_YOFFSET, MACOSDRAGFIX_BAND, MACOSDRAGFIX_MOD.
 import Foundation
@@ -19,8 +19,8 @@ import CoreGraphics
 
 let env = ProcessInfo.processInfo.environment
 var xoffset = CGFloat(env["MACOSDRAGFIX_XOFFSET"].flatMap { Double($0) } ?? 10)
-var yoffset = CGFloat(env["MACOSDRAGFIX_YOFFSET"].flatMap { Double($0) } ?? 8)
-var band    = CGFloat(env["MACOSDRAGFIX_BAND"].flatMap { Double($0) } ?? 34)
+var yoffset = CGFloat(env["MACOSDRAGFIX_YOFFSET"].flatMap { Double($0) } ?? 0)
+var band    = CGFloat(env["MACOSDRAGFIX_BAND"].flatMap { Double($0) } ?? 15)
 var modStr  = (env["MACOSDRAGFIX_MOD"] ?? "").lowercased()
 
 do {
